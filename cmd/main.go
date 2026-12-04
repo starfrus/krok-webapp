@@ -1,7 +1,17 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"log"
 
-func main(){
-	fmt.Println("Hello, webapp Krok")
+	domain "github.com/starfrus/krok/internal/domain/config"
+)
+
+func main() {
+	cfg, err := domain.LoadConfig()
+	if err != nil {
+		log.Fatal(err)
+		return
+	}
+	fmt.Println(cfg)
 }
