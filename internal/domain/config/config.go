@@ -1,6 +1,7 @@
 package config
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/joho/godotenv"
@@ -10,6 +11,7 @@ import (
 type Config struct {
 	Server   Server   `mapstructure:"server"`
 	DataBase DataBase `mapstructure:"db"`
+	Logger   Logger   `mapstructure:"logger"`
 }
 
 type Server struct {
@@ -25,6 +27,11 @@ type DataBase struct {
 	Password string `mapstructure:"password"`
 }
 
+type Logger struct {
+	Level  string `mapstructure:"level"`
+	Folder string `mapstructure:"folder"`
+}
+
 func LoadConfig() (*Config, error) {
 	_ = godotenv.Load()
 
@@ -35,6 +42,8 @@ func LoadConfig() (*Config, error) {
 	viper.SetDefault("db.name", "krok-postgres-server")
 	viper.SetDefault("db.username", "krokusername")
 	viper.SetDefault("db.password", "krokpassword")
+	viper.SetDefault("logger.level", "DEBUG")
+	viper.SetDefault("logger.folder", "/logs")
 
 	viper.SetEnvPrefix("MYAPP")
 
@@ -44,7 +53,7 @@ func LoadConfig() (*Config, error) {
 
 	var cfg Config
 	if err := viper.Unmarshal(&cfg); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("unmarshal config:%w", err)
 	}
 
 	return &cfg, nil
