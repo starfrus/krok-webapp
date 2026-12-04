@@ -58,3 +58,12 @@ func LoadConfig() (*Config, error) {
 
 	return &cfg, nil
 }
+
+func LoadConfigMust() *Config {
+	cfg, err := LoadConfig()
+	if err != nil {
+		err = fmt.Errorf("get config:%w", err)
+		panic(err)
+	}
+	return cfg
+}
