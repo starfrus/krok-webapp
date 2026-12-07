@@ -1,7 +1,12 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
 
-func main(){
-	fmt.Println("Hello, webapp Krok")
+	domain "github.com/starfrus/krok/internal/domain/config"
+)
+
+func main() {
+	cfg := domain.LoadConfigMust()
+	fmt.Println(cfg)
 }
