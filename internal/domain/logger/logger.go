@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/starfrus/krok/internal/domain/config"
 )
@@ -19,7 +20,7 @@ func NewLogger(cfg config.Logger) (*Logger, error) {
 	logFilePath := ""
 
 	var level slog.Level
-	if err := level.UnmarshalText([]byte(cfg.Level)); err != nil {
+	if err := level.UnmarshalText([]byte(strings.ToLower(cfg.Level))); err != nil {
 		return nil, fmt.Errorf("invalid log level %q: %w", cfg.Level, err)
 	}
 
