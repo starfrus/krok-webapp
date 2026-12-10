@@ -3,6 +3,7 @@ package config
 import (
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/joho/godotenv"
 	"github.com/spf13/viper"
@@ -20,11 +21,13 @@ type Server struct {
 }
 
 type DataBase struct {
-	Host     string `mapstructure:"host"`
-	Port     int    `mapstructure:"port"`
-	Name     string `mapstructure:"name"`
-	UserName string `mapstructure:"username"`
-	Password string `mapstructure:"password"`
+	Host     string        `mapstructure:"host" required:""`
+	Port     int           `mapstructure:"port" default:"5432"`
+	DBName   string        `mapstructure:"name" reuired:"true"`
+	UserName string        `mapstructure:"username" required:"true"`
+	Password string        `mapstructure:"password" required:"true"`
+	SSLMode  string        `mapstructure:"sslmode" default:"require"`
+	Timeout  time.Duration `mapstructure:"timeout" required:"true"`
 }
 
 type Logger struct {
@@ -42,6 +45,7 @@ func LoadConfig() (*Config, error) {
 	viper.SetDefault("db.name", "krok-postgres-server")
 	viper.SetDefault("db.username", "krokusername")
 	viper.SetDefault("db.password", "krokpassword")
+	viper.SetDefault("db.sslmode", "disable")
 	viper.SetDefault("logger.level", "DEBUG")
 	viper.SetDefault("logger.folder", "/logs")
 
