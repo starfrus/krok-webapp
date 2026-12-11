@@ -23,18 +23,14 @@ func main() {
 	log := logger.NewLoggerMust(cfg.Logger)
 	defer log.Close()
 	slog.SetDefault(log.Slog())
-	// slog.Info("config loaded",
-	// 	"server", cfg.Server,
-	// 	"database", cfg.DataBase,
-	// 	"logger_level", cfg.Logger.Level,
-	// 	"logger_folder", cfg.Logger.Folder,
-	// )
+	slog.Info("config loaded OK")
 
 	pool, err := pgx.NewPool(ctx, cfg.DataBase)
 	if err != nil {
 		slog.Error("failed to init postgres connection pool", "error", err)
 		os.Exit(1)
 	}
+	slog.Info("postgres connection pool loaded OK")
 	defer pool.Close()
 
 }
