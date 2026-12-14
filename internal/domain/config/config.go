@@ -16,17 +16,17 @@ type Config struct {
 }
 
 type Server struct {
-	Host string `mapstructure:"host"`
-	Port int    `mapstructure:"port"`
+	Host string `mapstructure:"host" required:"true"`
+	Port int    `mapstructure:"port" required:"true"`
 }
 
 type DataBase struct {
-	Host     string        `mapstructure:"host" required:""`
-	Port     int           `mapstructure:"port" default:"5432"`
-	DBName   string        `mapstructure:"name" reuired:"true"`
+	Host     string        `mapstructure:"host" required:"true"`
+	Port     int           `mapstructure:"port" required:"true"`
+	DBName   string        `mapstructure:"name" required:"true"`
 	UserName string        `mapstructure:"username" required:"true"`
 	Password string        `mapstructure:"password" required:"true"`
-	SSLMode  string        `mapstructure:"sslmode" default:"require"`
+	SSLMode  string        `mapstructure:"sslmode" default:"disable"`
 	Timeout  time.Duration `mapstructure:"timeout" required:"true"`
 }
 
@@ -42,10 +42,11 @@ func LoadConfig() (*Config, error) {
 	viper.SetDefault("server.port", 8080)
 	viper.SetDefault("db.host", "localhost")
 	viper.SetDefault("db.port", 5432)
-	viper.SetDefault("db.name", "krok-postgres-server")
-	viper.SetDefault("db.username", "krokusername")
-	viper.SetDefault("db.password", "krokpassword")
+	viper.SetDefault("db.name", "krok-postgres-server") // нужно ли ставить default?
+	viper.SetDefault("db.username", "krokusername")     // нужно ли ставить default?
+	viper.SetDefault("db.password", "krokpassword")     // нужно ли ставить default?
 	viper.SetDefault("db.sslmode", "disable")
+	viper.SetDefault("db.timeout", 3*time.Second)
 	viper.SetDefault("logger.level", "DEBUG")
 	viper.SetDefault("logger.folder", "/logs")
 
