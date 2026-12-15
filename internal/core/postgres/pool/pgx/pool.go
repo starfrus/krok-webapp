@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/starfrus/krok/internal/domain/config"
+	"github.com/starfrus/krok/internal/core/config"
 )
 
 type Pool struct {

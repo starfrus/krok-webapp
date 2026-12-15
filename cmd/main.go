@@ -7,15 +7,18 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/starfrus/krok/internal/domain/config"
-	"github.com/starfrus/krok/internal/domain/logger"
-	"github.com/starfrus/krok/internal/domain/postgres/pool/pgx"
+	"github.com/starfrus/krok/internal/core/config"
+	"github.com/starfrus/krok/internal/core/logger"
+	"github.com/starfrus/krok/internal/core/postgres/pool/pgx"
 )
 
 func main() {
+
 	cfg := config.LoadConfigMust()
 
-	ctx, cancel := signal.NotifyContext(context.Background(),
+	rootCtx := context.Background()
+
+	ctx, cancel := signal.NotifyContext(rootCtx,
 		syscall.SIGINT, syscall.SIGTERM,
 	)
 	defer cancel()
@@ -32,5 +35,17 @@ func main() {
 	}
 	slog.Info("postgres connection pool loaded OK")
 	defer pool.Close()
+
+	// queries := db.New(pool)
+
+	// newUser, err := queries.CreateUser(rootCtx, db.CreateUserParams{
+	// 	Login:        "test-user",
+	// 	PasswordHash: "testpas",
+	// })
+	// if err != nil {
+	// 	slog.Error("create user", "error", err)
+	// } else {
+	// 	fmt.Println(newUser)
+	// }
 
 }

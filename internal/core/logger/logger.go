@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/starfrus/krok/internal/domain/config"
+	"github.com/starfrus/krok/internal/core/config"
 )
 
 type Logger struct {
