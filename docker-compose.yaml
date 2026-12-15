@@ -12,3 +12,23 @@ services:
     volumes:
       - ${PROJECT_ROOT}/out/pgdata:/var/lib/postgresql
     restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${MYAPP_DB_USERNAME} -d ${MYAPP_DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  krokapp-migrate:
+    image: migrate/migrate:v4.20.1
+    volumes:
+      - ${PROJECT_ROOT}/db/migrations:/migrations
+    command: [
+      "-path", "/migrations",
+      "-database", "postgres://${MYAPP_DB_USERNAME}:${MYAPP_DB_PASSWORD}@krokapp-postgres:5432/${MYAPP_DB_NAME}?sslmode=disable",
+      "up"
+    ]
+    depends_on:
+      krokapp-postgres:
+        condition: service_healthy
+    restart: "no"
