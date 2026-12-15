@@ -16,6 +16,9 @@
 - [Goland](https://go.dev/)
 - [PostgreSQL](https://www.postgresql.org/)
 - [Docker](https://www.docker.com/)
+- [sqlc](https://docs.sqlc.dev/en/latest/)
+- [golang-migrate](https://github.com/golang-migrate/migrate?ysclid=mxp1sl9du1336776971)
+
 
 ## Использование
 Описать как пользоваться проектом
